@@ -4,7 +4,7 @@ import { IExpense } from "@/types";
 const MoneySchema = new Schema(
   {
     amountMinor: { type: Number, required: true },
-    currency: { type: String, enum: ["HKD", "JPY", "KRW"], required: true },
+    currency: { type: String, enum: ["HKD", "JPY", "KRW", "NTD", "USD"], required: true },
   },
   { _id: false }
 );

@@ -1,12 +1,16 @@
 import { Money, SupportedCurrency, ISplitParticipant, IExpense } from "@/types";
 
 /**
- * 貨幣顯示格式化（HKD 保留 2 位小數，JPY / KRW 不帶小數）
+ * 貨幣顯示格式化（HKD / USD 保留 2 位小數，JPY / KRW / NTD 不帶小數）
  */
 export function formatMoney(amountMinor: number, currency: SupportedCurrency): string {
   if (currency === "HKD") {
     const dollars = amountMinor / 100;
     return `HK$${dollars.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
+  if (currency === "USD") {
+    const dollars = amountMinor / 100;
+    return `US$${dollars.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   }
   if (currency === "JPY") {
     return `¥${Math.round(amountMinor).toLocaleString("en-US")}`;
@@ -14,12 +18,15 @@ export function formatMoney(amountMinor: number, currency: SupportedCurrency): s
   if (currency === "KRW") {
     return `₩${Math.round(amountMinor).toLocaleString("en-US")}`;
   }
+  if (currency === "NTD") {
+    return `NT$${Math.round(amountMinor).toLocaleString("en-US")}`;
+  }
   return `${amountMinor}`;
 }
 
-// 取得各貨幣對應基準倍率（HKD 1 元 = 100 minor units, JPY/KRW 1 元 = 1 minor unit）
+// 取得各貨幣對應基準倍率（HKD / USD 1 元 = 100 minor units；JPY / KRW / NTD 1 元 = 1 minor unit）
 export function getCurrencyFactor(currency: SupportedCurrency): number {
-  if (currency === "HKD") return 100;
+  if (currency === "HKD" || currency === "USD") return 100;
   return 1;
 }
 

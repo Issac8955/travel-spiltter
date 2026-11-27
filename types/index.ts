@@ -1,4 +1,4 @@
-export type SupportedCurrency = "HKD" | "JPY" | "KRW";
+export type SupportedCurrency = "HKD" | "JPY" | "KRW" | "NTD" | "USD";
 
 export interface Money {
   amountMinor: number; // 整數：HKD 為 cents, JPY 為 yen, KRW 為 won
@@ -27,6 +27,8 @@ export interface IGroup {
     HKD: number;
     JPY: number;
     KRW: number;
+    NTD?: number;
+    USD?: number;
   };
   members: IMember[];
   deletedAt: Date | null;

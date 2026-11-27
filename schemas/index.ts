@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const CurrencySchema = z.enum(["HKD", "JPY", "KRW"]);
+export const CurrencySchema = z.enum(["HKD", "JPY", "KRW", "NTD", "USD"]);
 
 export const MoneySchema = z.object({
   amountMinor: z.number().int().nonnegative(),
@@ -16,11 +16,13 @@ export const CreateGroupSchema = z.object({
 
 export const UpdateGroupSchema = z.object({
   name: z.string().min(1).max(50).optional(),
-  defaultExchangeRates: z
+    defaultExchangeRates: z
     .object({
       HKD: z.number().positive().optional(),
       JPY: z.number().positive().optional(),
       KRW: z.number().positive().optional(),
+      NTD: z.number().positive().optional(),
+      USD: z.number().positive().optional(),
     })
     .optional(),
 });

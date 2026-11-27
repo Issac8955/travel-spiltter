@@ -114,6 +114,8 @@ export function CreateGroupModal({ isOpen, onClose, onCreated }: CreateGroupModa
               <option value="HKD">港幣 (HKD)</option>
               <option value="JPY">日圓 (JPY)</option>
               <option value="KRW">韓圜 (KRW)</option>
+              <option value="NTD">台幣 (NTD)</option>
+              <option value="USD">美元 (USD)</option>
             </select>
           </div>
 

@@ -32,6 +32,8 @@ export async function POST(req: Request) {
         HKD: 1,
         JPY: 0.052,
         KRW: 0.0058,
+        NTD: 0.24,
+        USD: 7.78,
       },
       members: [
         {

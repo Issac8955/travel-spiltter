@@ -16,6 +16,14 @@ interface AddExpenseSheetProps {
 
 const CATEGORY_TAGS = ["餐飲", "交通", "門票", "購物", "住宿"];
 
+const FALLBACK_RATES: Record<SupportedCurrency, number> = {
+  HKD: 1,
+  JPY: 0.052,
+  KRW: 0.0058,
+  NTD: 0.24,
+  USD: 7.78,
+};
+
 export function AddExpenseSheet({
   isOpen,
   onClose,
@@ -54,12 +62,12 @@ export function AddExpenseSheet({
     }
   }, [isOpen, group, activeMemberId]);
 
-  const handleCurrencyChange = (newCurr: SupportedCurrency) => {
+    const handleCurrencyChange = (newCurr: SupportedCurrency) => {
     setCurrency(newCurr);
     if (newCurr === group.baseCurrency) {
       setExchangeRate(1);
     } else {
-      const savedRate = group.defaultExchangeRates?.[newCurr] || 1;
+      const savedRate = group.defaultExchangeRates?.[newCurr] ?? FALLBACK_RATES[newCurr] ?? 1;
       setExchangeRate(savedRate);
     }
   };
@@ -234,10 +242,12 @@ export function AddExpenseSheet({
                 <option value="HKD">HKD</option>
                 <option value="JPY">JPY</option>
                 <option value="KRW">KRW</option>
+                <option value="NTD">NTD</option>
+                <option value="USD">USD</option>
               </select>
               <input
                 type="text"
-                inputMode={currency === "HKD" ? "decimal" : "numeric"}
+                inputMode={currency === "HKD" || currency === "USD" ? "decimal" : "numeric"}
                 placeholder="0"
                 value={amountStr}
                 onChange={(e) => setAmountStr(e.target.value)}
