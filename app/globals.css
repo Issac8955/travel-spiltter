@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #F7F8FA;
+  --color-card: #FFFFFF;
+  --color-primary: #F5A623;
+  --color-primary-hover: #EAA015;
+  --color-primary-light: #FFF8ED;
+  --color-foreground: #1C1C1E;
+  --color-muted: #8E8E93;
+  --color-border: #E5E5EA;
+  --color-income: #34C759;
+  --color-expense: #FF3B30;
+
+  --radius-card: 18px;
+  --radius-btn: 14px;
+
+  --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #F7F8FA;
+  --foreground: #1C1C1E;
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 適配 iPhone 頂部瀏海及底部橫條 Safe Area */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
 }

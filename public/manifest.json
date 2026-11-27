@@ -1,0 +1,17 @@
+{
+  "name": "旅行分賬 App",
+  "short_name": "分賬 App",
+  "description": "暖黃色簡約旅行多幣種分賬工具",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F8FA",
+  "theme_color": "#F5A623",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
